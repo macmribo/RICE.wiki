@@ -37,8 +37,11 @@ conda install geopandas
 
 ```
 module load julia
+julia
 using Pkg
-Pkg.add(name=”RELOG”, version=”0.5”)
+Pkg.add(name="RELOG", version="0.5")
+Pkg.update()
+Pkg.add(name="Gurobi", version="9.5.1")
 ```
 
 ### STEP 5: Copy your files to the project folder
