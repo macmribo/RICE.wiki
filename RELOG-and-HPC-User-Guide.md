@@ -73,8 +73,8 @@ Find more sample batch files here.
 ### STEP 7: Run the job with Eagle.
 
 ```
-sbatch -A rice -t 10 -N 1 -p debug file_batch.sbatch
-sbatch -A rice -t 300 -N 1 --mem <= 85248 -p short file_batch.sbatch
+sbatch -A rice -t 60 -N 1 -p debug file_batch.sbatch
+sManufacturing_NAICS_05]$ sbatch -A rice -t 300 -N 1 --mem=85248 -p standard file_batch.sbatch
 ```
 
 * -A: project allocation, write the name of your project allocation folder instead of 'rice' 
