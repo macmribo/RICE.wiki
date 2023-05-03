@@ -10,7 +10,30 @@ Let’s start!
 Install the Remote – SSH extension
 Setup the ssh configuration file: F1 + Remote-SSH: Connect to Host + Add new SSH Host + ssh <username>@eagle.hpc.nrel.gov
 Enter password
-TODO: how to setup vscode so it stops asking for password, it is something with the ssh config and keys.
+Here is a sample of my .ssh config file:
+```
+Host eagle.hpc.nrel.gov
+  HostName eagle.hpc.nrel.gov
+  User username
+
+Host *
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_rsa
+```
+
+Setup the terminal and vscode so it stops asking for password ((source)[https://wiki.uiowa.edu/display/hpcdocs/Setting+Up+Passwordless+Login]):
+We need two files:
+   `~/.ssh/id_rsa`
+   `~/.ssh/id_rsa.pub`  
+If you don't have these files, run the following in the terminal:
+    ssh-keygen -t rsa
+It will ask for a path to save the keys, just hit enter to leave it in the default location (unless you want to change it!).
+
+Now run
+    `ssh-copy-id -i ~/.ssh/id_rsa.pub username@eagle.nrel.gov`
+
+
 
 ### STEP 2: Load conda and create a new environment.
 
