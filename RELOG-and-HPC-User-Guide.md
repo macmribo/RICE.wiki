@@ -33,7 +33,7 @@ conda install seaborn
 conda install geopandas
 ```
 
-### STEP 4: Load julia and install RELOG.
+### STEP 4: Load julia and install necessary packages.
 
 ```
 module load julia
@@ -42,6 +42,7 @@ using Pkg
 Pkg.add(name="RELOG", version="0.5")
 Pkg.update()
 Pkg.add(name="Gurobi", version="9.5.1")
+Pkg.add("JuMP")
 ```
 
 ### STEP 5: Copy your files to the project folder
@@ -61,8 +62,6 @@ module load conda
 module load julia
 module load gurobi
 
-source activate RELOG
-
 julia Smallproblem_what-if.jl # Change this file for the scenario you want to run.
 ```
 
@@ -74,7 +73,7 @@ Find more sample batch files here.
 
 ```
 sbatch -A rice -t 60 -N 1 -p debug file_batch.sbatch
-sManufacturing_NAICS_05]$ sbatch -A rice -t 300 -N 1 --mem=85248 -p standard file_batch.sbatch
+sbatch -A rice -t 300 -N 1 --mem=85248 -p standard file_batch.sbatch
 ```
 
 * -A: project allocation, write the name of your project allocation folder instead of 'rice' 
