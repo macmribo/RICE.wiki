@@ -73,11 +73,11 @@ Find more sample batch files here.
 ### STEP 7: Run the job with Eagle.
 
 ```
-sbatch -A pvsoiling -t 10 -N 1 -p debug file_batch.sbatch
-batch -A pvsoiling -t 300 -N 1 -p standard file_batch.sbatch
+sbatch -A rice -t 10 -N 1 -p debug file_batch.sbatch
+sbatch -A rice -t 300 -N 1 --mem <= 85248 -p short file_batch.sbatch
 ```
 
-* -A: project allocation, in this case ‘pvsoiling’
+* -A: project allocation, write the name of your project allocation folder instead of 'rice' 
 * -t: time allocated for the run
 * -N: number of nodes
 * -p: debug (max -t 60 and max -N 2) or standard (limited by the allocated project).
