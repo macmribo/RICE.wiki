@@ -41,7 +41,7 @@ julia
 using Pkg
 Pkg.add(name="RELOG", version="0.5")
 Pkg.update()
-Pkg.add(name="Gurobi", version="0.9.14")
+Pkg.add(name="Gurobi", version="0.11.3")
 Pkg.add("JuMP")
 ```
 
